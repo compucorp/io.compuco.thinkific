@@ -6,6 +6,12 @@ parameters:
 	paths:
 		- Civi
 		- CRM
+	excludePaths:
+		analyseAndScan:
+			# Unpatched copies of the PEAR classes in packages/, never loaded by
+			# CiviCRM. Scanning both makes class resolution depend on file order.
+			# Optional, as release tarballs ship without this folder.
+			- ../../../packages/_ORIGINAL_ (?)
 	scanFiles:
 	  - thinkific.civix.php
 	  - ../../../Civi.php
